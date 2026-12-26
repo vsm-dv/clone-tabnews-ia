@@ -1,8 +1,9 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'Números',
-  description: 'Números escritos por extenso.',
+  title: 'Em Construção | TabNews',
+  description:
+    'Estamos reconstruindo o TabNews, um lugar na internet para quem trabalha com tecnologia e precisa consumir conteudos com valor concreto.',
 };
 
 export default function RootLayout({ children }) {
