@@ -43,7 +43,7 @@ export default function ConfettiOverlay() {
 
   return (
     <div className="confetti-overlay" aria-hidden="true">
-      <Confetti width={size.width} height={size.height} numberOfPieces={100} recycle={false} gravity={0.22} />
+      <Confetti width={size.width} height={size.height} numberOfPieces={220} recycle={false} gravity={0.22} />
     </div>
   );
 }
