@@ -27,5 +27,8 @@ jobs:
       - name: Verificar ESLint
         run: npm run lint
 
+      - name: Executar testes
+        run: npm test
+
       - name: Verificar formatação com Prettier
         run: npm run format:check
