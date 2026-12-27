@@ -16,9 +16,12 @@ export async function GET() {
       return Response.json({ error: 'A API não retornou o total de conteúdos.' }, { status: 502 });
     }
 
-    return Response.json({ total: Number(total) }, {
-      headers: { 'Cache-Control': 'no-store, max-age=0' },
-    });
+    return Response.json(
+      { total: Number(total) },
+      {
+        headers: { 'Cache-Control': 'no-store, max-age=0' },
+      },
+    );
   } catch {
     return Response.json({ error: 'Não foi possível acessar a API do TabNews.' }, { status: 502 });
   }

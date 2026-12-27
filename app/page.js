@@ -13,7 +13,12 @@ export default function Home() {
           trabalha com tecnologia e precisa consumir conteúdos com valor concreto.
         </p>
         <ContentCount />
-        <a className="official-link" href="https://www.tabnews.com.br/" target="_blank" rel="noreferrer">
+        <a
+          className="official-link"
+          href="https://www.tabnews.com.br/"
+          target="_blank"
+          rel="noreferrer"
+        >
           Acesse o TabNews oficial <span aria-hidden="true">↗</span>
         </a>
       </section>

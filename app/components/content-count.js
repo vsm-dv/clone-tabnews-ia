@@ -27,7 +27,11 @@ export default function ContentCount() {
         'Consultando conteúdos publicados…'
       ) : (
         <>
-          <strong>{typeof totalContents === 'number' ? totalContents.toLocaleString('pt-BR') : totalContents}</strong>{' '}
+          <strong>
+            {typeof totalContents === 'number'
+              ? totalContents.toLocaleString('pt-BR')
+              : totalContents}
+          </strong>{' '}
           conteúdos publicados no TabNews
         </>
       )}
