@@ -81,6 +81,14 @@ test('a home retorna 200 e mostra “Em Construção”', async () => {
   expect(html).toMatch(/<h1\b[^>]*>\s*Em Construção\s*<\/h1>/);
 });
 
+test('a rota de contagem retorna o total da API real do TabNews', async () => {
+  const response = await fetch(`${serverUrl}/api/content-count`);
+  const body = await response.json();
+
+  expect(response.status).toBe(200);
+  expect(Number.isInteger(body.total)).toBe(true);
+});
+
 test('um endereço inexistente retorna 404', async () => {
   const response = await fetch(`${serverUrl}/endereco-que-nao-existe`);
 
