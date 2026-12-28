@@ -51,18 +51,22 @@ jobs:
     name: Testes
     runs-on: ubuntu-latest
     env:
-      DATABASE_URL: postgresql://tabnews:tabnews_dev@localhost:5432/tabnews
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: local_user
+      POSTGRES_PASSWORD: local_password
+      POSTGRES_DB: local_db
     services:
       postgres:
         image: postgres:19.0
         env:
-          POSTGRES_DB: tabnews
-          POSTGRES_USER: tabnews
-          POSTGRES_PASSWORD: tabnews_dev
+          POSTGRES_DB: local_db
+          POSTGRES_USER: local_user
+          POSTGRES_PASSWORD: local_password
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U tabnews -d tabnews"
+          --health-cmd "pg_isready -U local_user -d local_db"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
