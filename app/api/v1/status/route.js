@@ -2,13 +2,18 @@ import { Pool } from 'pg';
 
 export const dynamic = 'force-dynamic';
 
-const pool = new Pool({
-  host: process.env.POSTGRES_HOST,
-  port: Number(process.env.POSTGRES_PORT),
-  user: process.env.POSTGRES_USER,
-  password: process.env.POSTGRES_PASSWORD,
-  database: process.env.POSTGRES_DB,
-});
+const connectionString = process.env.DATABASE_URL;
+const pool = new Pool(
+  connectionString
+    ? { connectionString, ssl: { rejectUnauthorized: true } }
+    : {
+        host: process.env.POSTGRES_HOST,
+        port: Number(process.env.POSTGRES_PORT),
+        user: process.env.POSTGRES_USER,
+        password: process.env.POSTGRES_PASSWORD,
+        database: process.env.POSTGRES_DB,
+      },
+);
 
 export async function GET() {
   try {
