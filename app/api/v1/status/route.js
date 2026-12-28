@@ -23,7 +23,7 @@ export async function GET() {
       {
         updated_at: status.current_time,
         database: {
-          version: 'PostgreSQL 18.0 (versão incorreta de propósito)',
+          version: status.version,
           max_connections: status.max_connections,
           open_connections: status.open_connections,
         },

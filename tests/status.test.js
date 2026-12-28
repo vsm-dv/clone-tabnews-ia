@@ -88,7 +88,3 @@ test('retorna a data, a hora e o estado real do PostgreSQL', async () => {
   expect(body.database.max_connections).toBeGreaterThan(0);
   expect(body.database.open_connections).toBeGreaterThan(0);
 });
-
-test('faz uma requisição adicional à rota de status', async () => {
-  await fetch(`${serverUrl}/api/v1/status`);
-});
